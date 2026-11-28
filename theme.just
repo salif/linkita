@@ -39,8 +39,8 @@ update_favicon:
 sync_simple_icons:
     import fs from "fs"
     const icons = [
-        "bluesky", "instagram", "mastodon", "matrix", "youtube",
-        "codeberg", "forgejo", "git", "github", "npm", "tangled",
+        "bluesky", "element", "fluxer", "mastodon", "protonmail", "youtube",
+        "codeberg", "forgejo", "git", "github", "gitlab", "npm", "tangled",
         "buymeacoffee", "kofi", "liberapay", "opencollective",
     ]
     for (const icon of icons) {

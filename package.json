@@ -12,9 +12,9 @@
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "katex": "^0.19.1",
-    "puppeteer": "^25.16.0",
-    "simple-icons": "^16.37.0",
+    "puppeteer": "^25.19.0",
+    "simple-icons": "^16.38.1",
     "tailwindcss": "^4.3.5",
-    "terser": "^5.51.2"
+    "terser": "^5.51.4"
   }
 }
