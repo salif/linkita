@@ -313,14 +313,17 @@ bg = "https://salif.eu/bg/"
 eo = "https://salif.eu/eo/"
 tr = "https://salif.eu/tr/"
 [[extra.profiles.salif.social]]
-name = "bluesky"
-url = "https://bsky.app/profile/did:plc:eirne2vlczwdejeegserrfyr"
+name = "github"
+url = "https://github.com/salif"
 [[extra.profiles.salif.social]]
 name = "tangled"
 url = "https://tangled.org/yen.salif.eu"
 [[extra.profiles.salif.social]]
-name = "github"
-url = "https://github.com/salif"
+name = "bluesky"
+url = "https://bsky.app/profile/did:plc:eirne2vlczwdejeegserrfyr"
+[[extra.profiles.salif.social]]
+name = "fluxer"
+url = "https://fluxer.name/sal"
 [[extra.profiles.salif.social]]
 name = "rss"
 url = "@base/authors/salif/atom.xml"
