@@ -39,7 +39,7 @@ update_favicon:
 sync_simple_icons:
     import fs from "fs"
     const icons = [
-        "bluesky", "element", "fluxer", "mastodon", "protonmail", "youtube",
+        "bluesky", "discourse", "element", "fluxer", "mastodon", "protonmail", "youtube",
         "codeberg", "forgejo", "git", "github", "gitlab", "npm", "tangled",
         "buymeacoffee", "kofi", "liberapay", "opencollective",
     ]
