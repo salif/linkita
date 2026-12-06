@@ -13,7 +13,7 @@
 
 ## Set up for contributing
 
-Fork this repository.
+Fork this repository, including the `demo` branch.
 
 Replace `YOUR-USERNAME`:
 
