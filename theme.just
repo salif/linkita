@@ -1,7 +1,6 @@
 #!/usr/bin/env -S just --justfile
 
 this := just_executable() + " -f " + quote(source_file())
-zola := if `git branch --show-current` == "tera1" { "zola-v0.22.1" } else { "zola" }
 
 _:
     @{{ this }} --list --unsorted
@@ -87,7 +86,7 @@ commit_diff:
 [group('git')]
 [private]
 commit_on_theme: commit_diff
-    {{ zola }} check --skip-external-links
+    zola check --skip-external-links
     git commit
 
 [group('git')]

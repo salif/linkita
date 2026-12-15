@@ -38,7 +38,7 @@
       {%- if page.content %}
     <section>{{ page.content | safe }}</section>
       {%- endif %}
-      {{ <_list_pages pages={paginator?.pages | default(value=page.pages)} /> }}
+      {{ <_list_pages pages={paginator?.pages | default(value=page.pages | default(value=[]))} /> }}
       {{ <_list_nav paginator taxonomy /> }}
     {% endblock main %}
   </main>

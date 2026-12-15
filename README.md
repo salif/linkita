@@ -667,3 +667,8 @@ A live preview is available in the following languages:
 - [Rratic's blog](https://github.com/Rratic/rratic.github.io)
 
 If your blog is using Linkita and is open source, feel free to create a pull request to add it to this list.
+
+## AI Disclosure
+
+AI tools are used to translate the content into various languages in the `demo` branch and
+very rarely for template logic in the `main` branch.
