@@ -4,16 +4,16 @@
   {{ <_profile _g_profile /> }}
 {%- endif %}
 <article>
-  {%- if not _g_profile and page.title %}
+  {%- if not _g_profile and current.title %}
   <header class="mb-16">
-    <h1 class="my-0!">{{ page.title }}</h1>
+    <h1 class="my-0!">{{ current.title }}</h1>
   </header>
   {%- endif %}
   {{ <_cover_image /> }}
   {{ <_toc conf={config.extra.toc} def={false} /> }}
   <!-- Content -->
-  <section>{{ page.content | safe }}</section>
-  {%- if page.lower is map or page.higher is map %}
+  <section>{{ current.content | safe }}</section>
+  {%- if current.lower is map or current.higher is map %}
   <hr />
   {{ <_post_navigation invert={config.extra.invert_page_navigation} /> }}
   {%- endif %}

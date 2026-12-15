@@ -32,13 +32,13 @@
         {%- if paginator is undefined or paginator.current_index == 1 %}
           {{ <_profile _g_profile /> }}
         {%- endif %}
-      {%- elif page.title is string %}
-    <h1 class="mb-16">{{ page.title }}</h1>
+      {%- elif current.title is string %}
+    <h1 class="mb-16">{{ current.title }}</h1>
       {%- endif %}
-      {%- if page.content %}
-    <section>{{ page.content | safe }}</section>
+      {%- if current.content %}
+    <section>{{ current.content | safe }}</section>
       {%- endif %}
-      {{ <_list_pages pages={paginator?.pages | default(value=page.pages | default(value=[]))} /> }}
+      {{ <_list_pages pages={paginator?.pages | default(value=current.pages | default(value=[]))} /> }}
       {{ <_list_nav paginator taxonomy /> }}
     {% endblock main %}
   </main>
@@ -52,10 +52,10 @@
   {% include "injects/footer.html" %}
   </footer>
 
-  {%- if page.extra.math | default(value=config.extra.math) %}
+  {%- if current.extra.math | default(value=config.extra.math) %}
   {{ <_math use_cdn={config.extra.use_cdn} /> }}
   {%- endif %}
-  {%- if page.extra.mermaid | default(value=config.extra.mermaid) %}
+  {%- if current.extra.mermaid | default(value=config.extra.mermaid) %}
   {{ <_mermaid use_cdn={config.extra.use_cdn} /> }}
   {%- endif %}
   {{ <_analytics /> }}

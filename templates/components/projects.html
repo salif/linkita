@@ -1,17 +1,12 @@
-{% component projects(path: string, format: string, @config: map, @page=none, @section=none) %}
-
-{%- if section is map and page is none %}
-  {%- set page = section %}
-  {%- set section = none %}
-{%- endif %}
+{% component projects(path: string, format: string, @config: map, @current: map, @zola_version: string) %}
 
 {%- if path is starting_with(pat="/") %}
   {%- set projects = load_data(path=path, format=format, required=true) %}
-{%- elif page.colocated_path is string %}
-  {%- set path_colocated = page.colocated_path %}
+{%- elif current.colocated_path is string %}
+  {%- set path_colocated = current.colocated_path %}
   {%- set projects = load_data(path=path_colocated~path, format=format, required=true) %}
 {%- else %}
-  {%- for asset in page.assets | default(value=[]) %}
+  {%- for asset in current.assets | default(value=[]) %}
     {%- if asset is ending_with(pat=path) %}
       {%- set_global projects = load_data(path=asset, format=format, required=true) %}
       {%- break %}
@@ -21,10 +16,10 @@
 
 {#- From variables.html #}
 {%- set ctx = {
-  "lang": page.lang,
+  "lang": current.lang,
   "base_url": get_url(path=``, trailing_slash=true, lang=default_language),
   "ugly_urls": config.extra.ugly_urls,
-  "num_format": config.extra.languages?[page.lang]?.num_format | default(value=page.lang),
+  "num_format": config.extra.languages?[current.lang]?.num_format | default(value=current.lang),
 } %}
 {%- if config.extra.relative_urls and current_url is string %}
   {%- set ctx = {...ctx, "cu_url": current_url | trim_start(pat=ctx.base_url) | split(pat=`/`) } %}

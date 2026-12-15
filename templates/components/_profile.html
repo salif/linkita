@@ -1,4 +1,4 @@
-{% component _profile(@page: map, @ctx: map, _g_profile: map) -%}
+{% component _profile(@current: map, @ctx: map, _g_profile: map) -%}
   {%- if _g_profile.languages?[ctx.lang]?.name is string %}
     {%- set profile_name = _g_profile.languages[ctx.lang].name %}
   {%- elif _g_profile.name is string %}
@@ -32,7 +32,7 @@
   {%- endif %}
   <div class="{%
     if _g_profile.avatar_url %}ml-5{%
-    elif page.content %}ml-0{%
+    elif current.content %}ml-0{%
     else %}ml-4 lg:ml-6{% endif %}">
     {%- if profile_name is string %}
     <h1 class="mb-2 text-3xl font-bold">{{ profile_name }}</h1>

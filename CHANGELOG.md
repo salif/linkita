@@ -1,5 +1,9 @@
 # Changelog
 
+## unreleased
+
+Updates for Zola 0.24.0.
+
 ## 2026-09-13
 
 Updates for Zola 0.23.6.

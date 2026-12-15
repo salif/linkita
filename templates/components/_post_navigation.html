@@ -1,10 +1,10 @@
-{% component _post_navigation(@page: map, invert) %}
+{% component _post_navigation(@current: map, invert) %}
   {%- if invert %}
-    {%- set prev_page = page.higher %}
-    {%- set next_page = page.lower %}
+    {%- set prev_page = current.higher %}
+    {%- set next_page = current.lower %}
   {%- else %}
-    {%- set prev_page = page.lower %}
-    {%- set next_page = page.higher %}
+    {%- set prev_page = current.lower %}
+    {%- set next_page = current.higher %}
   {%- endif %}
 <nav class="block-bg mt-12 flex flex-wrap rounded-lg text-lg">
   {%- if prev_page is map %}

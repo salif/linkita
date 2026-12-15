@@ -1,33 +1,21 @@
-{#- Merge 'page' and 'section' into 'page' so that 'page' is always defined.
-    Create a 'page' for the 404.html template and taxonomy/term pages. #}
-{%- if section is defined and page is defined %}
-  {{- throw(message="both section and page are defined") }}
-{%- elif section is undefined and page is defined %}
-  {%- set ctx = {"is_section": false, "is_taxonomy": false, "is_404": false} %}
-{%- elif section is defined and page is undefined %}
-  {%- set ctx = {"is_section": true, "is_taxonomy": false, "is_404": false} %}
-  {%- set page = section %}
-  {%- set section = none %}
-{%- else %}
-  {%- if taxonomy is map %}
-    {%- set ctx = {"is_section": false, "is_taxonomy": true, "is_404": false} %}
-  {%- else %}
-    {%- set ctx = {"is_section": false, "is_taxonomy": false, "is_404": true} %}
-  {%- endif %}
-  {%- set page = { "lang": lang, "extra": {} } %}
+{%- if current is not defined %}
+  {%- set current = {
+    "lang": lang,
+    "kind": "taxonomy" if taxonomy is map else "404",
+    "extra": {} }
+  %}
 {%- endif %}
 
 {#- Group global variables to easily pass them to components.
-    page.* do not need optional chaining. #}
+    current.* do not need optional chaining. #}
 {%- set ctx = {
-  ...ctx,
-  "lang": page.lang,
+  "lang": current.lang,
   "base_url": get_url(path=``, trailing_slash=true, lang=default_language),
   "ugly_urls": config.extra.ugly_urls,
-  "hreflang": page.lang,
-  "num_format": config.extra.languages?[page.lang]?.num_format | default(value=page.lang),
+  "hreflang": current.lang,
+  "num_format": config.extra.languages?[current.lang]?.num_format | default(value=current.lang),
   "is_mode_serve": config.mode is string and config.mode == "serve",
-  "is_article": page.date is string or page.updated is string,
+  "is_article": current.date is string or current.updated is string,
 } %}
 {%- if config.extra.relative_urls and current_url is string %}
   {%- set ctx = {...ctx, "cu_url": current_url | trim_start(pat=ctx.base_url) | split(pat=`/`) } %}
@@ -49,12 +37,12 @@
   {%- set _i18n_menu = load_data(path=`i18n/menu.json`, format=`json`) %}
 {%- endif %}
 
-{%- if ctx.is_404 %}
-  {%- set page = {...page, "title": <_str key=`error_not_found` /> } %}
+{%- if current.kind == "404" %}
+  {%- set current = {...current, "title": <_str key=`error_not_found` /> } %}
 {%- endif %}
 
-{%- if page.extra.profile is string %}
-  {%- set ctx = {...ctx, "profile_username": page.extra.profile} %}
+{%- if current.extra.profile is string %}
+  {%- set ctx = {...ctx, "profile_username": current.extra.profile} %}
 {%- elif taxonomy?.name is string and taxonomy.name == "authors" and term?.name is string %}
   {%- set ctx = {...ctx, "profile_username": term.name} %}
 {%- endif %}
@@ -77,14 +65,14 @@
   {%- set _ca_profile = {} %}
 {%- endif %}
 
-{%- if page.extra.cover?.image is string %}
+{%- if current.extra.cover?.image is string %}
   {%- set ctx = {
     ...ctx,
     "image": {
-      "url": <_link_cover_image path={page.extra.cover.image} assets={page.assets} />,
-      "alt": page.extra.cover.alt,
-      "width": page.extra.cover.width,
-      "height": page.extra.cover.height,
+      "url": <_link_cover_image path={current.extra.cover.image} assets={current.assets} />,
+      "alt": current.extra.cover.alt,
+      "width": current.extra.cover.width,
+      "height": current.extra.cover.height,
     },
   } %}
 {%- endif %}

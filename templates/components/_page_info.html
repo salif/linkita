@@ -59,17 +59,17 @@
       class="middot"></span>{% endif %}
   {%- elif info.when == "authors" %}{%
     if page.taxonomies?.authors %}{%
-      set page_authors = page.taxonomies.authors %}{%
+      set _authors = page.taxonomies.authors %}{%
     elif page.authors %}{%
-      set page_authors = page.authors %}{%
+      set _authors = page.authors %}{%
     elif config.author %}{%
-      set page_authors = [config.author] %}{%
+      set _authors = [config.author] %}{%
     else %}{% endif %}{%
-    if page_authors %}{%
+    if _authors %}{%
       if info.prepend is string %}{{ info.prepend }}{% endif %}{%
-      for page_author in page_authors %}{%
+      for _author in _authors %}{%
         if not loop.first %},&nbsp;{% endif %}<span>{{
-          <_profile_name username={page_author} lang={ctx.lang} /> }}</span>
+          <_profile_name username={_author} lang={ctx.lang} /> }}</span>
       {%- endfor %}
       {%- if info.append is string %}{{ info.append }}{% endif %}
       {%- if not loop.last %}<span
@@ -78,13 +78,13 @@
   {%- elif info.when == "tags" %}{%
     if page.taxonomies?.tags %}{%
       if info.prepend is string %}{{ info.prepend }}{% endif %}{%
-      for page_tag in page.taxonomies.tags %}{%
+      for _tag in page.taxonomies.tags %}{%
         if not loop.first %}&nbsp;{% endif %}{%
-          if not on_page %}<span>#{{ page_tag }}</span>{%
+          if not on_page %}<span>#{{ _tag }}</span>{%
           else %}<a
             class="no-underline hover:underline"
-            href="{{ <_link dest={get_taxonomy_url(kind=`tags`, term=page_tag, lang=ctx.lang)} />
-              }}">#{{ page_tag }}</a>{% endif %}
+            href="{{ <_link dest={get_taxonomy_url(kind=`tags`, term=_tag, lang=ctx.lang)} />
+              }}">#{{ _tag }}</a>{% endif %}
       {%- endfor %}
       {%- if info.append is string %}{{ info.append }}{% endif %}
       {%- if not loop.last %}<span
