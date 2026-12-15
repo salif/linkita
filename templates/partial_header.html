@@ -81,7 +81,7 @@
             bg-center bg-no-repeat bg-cover [background-image:var(--icons-search,url(icons/search.svg))] dark:invert"
         ></button>
 
-          {%- elif header_button == "translations_select" and page.translations is array and (page.translations | length) > 1 %}
+          {%- elif header_button == "translations_select" and current.translations is array and (current.translations | length) > 1 %}
         <details name="header_button">
           <summary
             title="{{ <_str key=`act_show_translations` /> }} [Alt + ;]" accesskey=";"
@@ -89,21 +89,21 @@
               bg-center bg-no-repeat bg-cover [background-image:var(--icons-btn-trans,url(icons/btn-trans.svg))] dark:invert"
           ></summary>
           <ul class="absolute header text-lg mt-3.5">
-          {%- for page_translation in page.translations %}
-            {%- if page_translation.lang != ctx.lang %}
-            <li><a href="{{ <_link dest={page_translation.permalink} /> }}"
+          {%- for _translation in current.translations %}
+            {%- if _translation.lang != ctx.lang %}
+            <li><a href="{{ <_link dest={_translation.permalink} /> }}"
               class="primary-link block p-2 text-lg font-medium">{%
-                if config.extra.menu_i18n and _i18n_menu["language_name"][page_translation.lang] %}{{
-                  _i18n_menu["language_name"][page_translation.lang] }}{%
-                elif page_translation.title
-                  %}<em>{{ page_translation.lang }}: </em>{{ page_translation.title | truncate(length=9, end=`…`) }}{%
-                else %}{{ page_translation.lang }}{% endif %}</a></li>
+                if config.extra.menu_i18n and _i18n_menu["language_name"][_translation.lang] %}{{
+                  _i18n_menu["language_name"][_translation.lang] }}{%
+                elif _translation.title
+                  %}<em>{{ _translation.lang }}: </em>{{ _translation.title | truncate(length=9, end=`…`) }}{%
+                else %}{{ _translation.lang }}{% endif %}</a></li>
             {%- endif %}
           {%- endfor %}
           </ul>
         </details>
 
-          {%- elif header_button == "translations_button" and page.translations %}
+          {%- elif header_button == "translations_button" and current.translations %}
         <button type="button" title="{{ <_str key=`act_go_to_translation` /> }} [Alt + ;]" accesskey=";"
           class="btn-translations hidden ml-4 h-6 w-6 shrink-0 cursor-pointer text-[0px]
             bg-center bg-no-repeat bg-cover [background-image:var(--icons-btn-trans,url(icons/btn-trans.svg))] dark:invert"

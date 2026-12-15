@@ -1,19 +1,19 @@
-{% component _toc(@page: map, conf, def: bool) -%}
-  {%- if page.extra?.toc is defined %}
-    {%- set add_toc = page.extra.toc %}
+{% component _toc(@current: map, conf, def: bool) -%}
+  {%- if current.extra?.toc is defined %}
+    {%- set add_toc = current.extra.toc %}
   {%- elif conf is defined %}
     {%- set add_toc = conf %}
   {%- else %}
     {%- set add_toc = def %}
   {%- endif %}
-  {%- if add_toc and page.toc %}
+  {%- if add_toc and current.toc %}
 <nav class="block-bg prose-a:secondary-link mb-12 rounded-lg p-2 text-lg">
   <details {%- if add_toc is map and add_toc.open %}{{ ` open` }}{% endif %}>
     <summary class="select-none py-0.5 lg:py-1 pl-3.5" title="[Alt + =]" accesskey="=">
       <span class="cursor-pointer ml-0.5">{{ <_str key=`word_toc` /> }}</span>
     </summary>
     <ul class="ps-8">
-      {%- for h1 in page.toc %}
+      {%- for h1 in current.toc %}
       <li class="ps-0.5">
         <a class="no-underline hover:underline" href="#{{ h1.id | safe }}">{{ h1.title }}</a>
         {%- if h1.children %}
